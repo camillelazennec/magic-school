@@ -3,12 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <title>Magic School Web - Scénario</title>
+<link rel="stylesheet" href="style.css">
 <style>
   body { font-family: monospace; background-color: #111; color: #eee; padding: 20px; }
-  nav { margin-bottom: 20px; }
-  nav a { color: #fff; text-decoration: none; margin-right: 20px; }
-  nav a:hover { text-decoration: underline; }
-  #log { white-space: pre-wrap; }
+  nav {
+    width: 65%;
+    background-color: #242839;
+    height: 60px;
+    margin: 30px auto;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Halo lumineux */
+    box-shadow: 0 0 20px #6DE6F5, 0 0 40px #6DE6F5, 0 0 60px #6DE6F5;
+    transition: box-shadow 0.3s ease;
+  }
+  h1 { text-align: center; margin-top: 10px; }
+  nav ul { display: flex; list-style: none; padding: 0; margin: 0; }
+  nav li { position: relative; margin: 0 20px; font-family: 'Finger Paint', cursive; }
+  nav li a { text-decoration: none; color: #fff; font-size: 18px; }
+  nav li::after {
+      position: absolute;
+      content: "";
+      width: 100%;
+      bottom: -5px;
+      left: 0;
+      height: 3px;
+      background-color: transparent;
+      transition: background-color 0.3s ease;
+  }
+  nav li:hover::after,
+  nav li.active::after { background-color: #6DE6F5; }
+  #log { white-space: pre-wrap; margin-top: 20px; }
   .eleve { color: cyan; }
   .professeur { color: gold; }
   .creature { color: red; }
@@ -18,13 +46,20 @@
 </head>
 <body>
 
-<nav>
-  <a href="index.html">Scénario</a>
-  <a href="personnages.html">Liste des personnages</a>
-</nav>
+    <h1>Magic School Web - Scénario</h1>
+    <nav>
+        <ul>
+          <li><a href="index.html">Scénario</a></li>
+          <li><a href="personnages.html">Liste des personnages</a></li>
+        </ul>
+      </nav>
 
-<h1>Magic School Web - Scénario</h1>
+
 <div id="log"></div>
+
+<script src="scenario.js"></script>
+<script src="navbar.js"></script>
+
 
 <script>
 // Fonction pour écrire dans le "terminal" web
@@ -134,5 +169,6 @@ function scenarioDemo() {
 
 scenarioDemo();
 </script>
+<script src="navbar.js"></script>
 </body>
 </html>
