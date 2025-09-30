@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Magic School Web</title>
+<title>Magic School Web - Scénario</title>
 <style>
   body { font-family: monospace; background-color: #111; color: #eee; padding: 20px; }
+  nav { margin-bottom: 20px; }
+  nav a { color: #fff; text-decoration: none; margin-right: 20px; }
+  nav a:hover { text-decoration: underline; }
   #log { white-space: pre-wrap; }
   .eleve { color: cyan; }
   .professeur { color: gold; }
@@ -15,7 +18,12 @@
 </head>
 <body>
 
-<h1>Magic School Web</h1>
+<nav>
+  <a href="index.html">Scénario</a>
+  <a href="personnages.html">Liste des personnages</a>
+</nav>
+
+<h1>Magic School Web - Scénario</h1>
 <div id="log"></div>
 
 <script>
@@ -28,14 +36,13 @@ function log(msg, cls="") {
     logDiv.appendChild(p);
 }
 
-// --- Classes JS équivalentes à ton Python ---
+// --- Classes JS (identiques à ton code) ---
 class EtreMagique {
     constructor(nom, energie=100, sort_favori='Lumos') {
         this.nom = nom;
         this.energie = energie;
         this.sort_favori = sort_favori;
     }
-
     parler(texte) { log(`(${this.nom}) - ${texte}`); }
     se_presenter() { log(`Bonjour, je m'appelle ${this.nom}. Sort favori: ${this.sort_favori}. Énergie: ${this.energie}`); }
     lancerSonSort() { log(`Ah ! Un puissant ${this.sort_favori} !`); }
@@ -49,168 +56,57 @@ class Eleve extends EtreMagique {
         this.niveau = niveau;
         this.sorts_connus = [sort_favori];
     }
-
     quelEstTonNom() { return `l'élève ${this.nom}`; }
-
-    se_presenter() {
-        super.se_presenter();
-        log(`Je suis au niveau ${this.niveau}.`, "eleve");
-    }
-
+    se_presenter() { super.se_presenter(); log(`Je suis au niveau ${this.niveau}.`, "eleve"); }
     parler(texte) { log(`(${this.nom}) ${texte}`, "eleve"); }
-
-    apprendre_un_sort(sort) {
-        this.sorts_connus.push(sort);
-        log(`${this.nom} a appris le sort '${sort}'`, "eleve");
-    }
-
-    lancerSonSort() {
-        log(`${this.nom} lance ${this.sort_favori}!`, "eleve");
-        this._modifierEnergie(-10);
-        log(`Énergie restante: ${this.energie}`, "eleve");
-    }
-
-    manger() {
-        log(`${this.nom} mange à la cantine`, "eleve");
-        this._modifierEnergie(+20);
-        log(`Énergie après repas: ${this.energie}`, "eleve");
-    }
+    apprendre_un_sort(sort) { this.sorts_connus.push(sort); log(`${this.nom} a appris le sort '${sort}'`, "eleve"); }
+    lancerSonSort() { log(`${this.nom} lance ${this.sort_favori}!`, "eleve"); this._modifierEnergie(-10); log(`Énergie restante: ${this.energie}`, "eleve"); }
+    manger() { log(`${this.nom} mange à la cantine`, "eleve"); this._modifierEnergie(+20); log(`Énergie après repas: ${this.energie}`, "eleve"); }
 }
 
 class Professeur extends EtreMagique {
-    constructor(nom, nb_eleves_formes=0, energie=100, sort_favori='Lumos') {
-        super(nom, energie, sort_favori);
-        this.nb_eleves_formes = nb_eleves_formes;
-    }
-
+    constructor(nom, nb_eleves_formes=0, energie=100, sort_favori='Lumos') { super(nom, energie, sort_favori); this.nb_eleves_formes = nb_eleves_formes; }
     quelEstTonNom() { return `Professeur ${this.nom}`; }
-
-    se_presenter() {
-        super.se_presenter();
-        log(`Nombre d'élèves formés: ${this.nb_eleves_formes}`, "professeur");
-    }
-
+    se_presenter() { super.se_presenter(); log(`Nombre d'élèves formés: ${this.nb_eleves_formes}`, "professeur"); }
     parler(texte) { log(`(${this.nom}) ${texte}`, "professeur"); }
-
-    enseigner(sort, eleve) {
-        if(!(eleve instanceof Eleve)) throw "Un professeur ne peut enseigner qu'à un Eleve.";
-        eleve.apprendre_un_sort(sort);
-        this.nb_eleves_formes += 1;
-        log(`${this.nom} a enseigné '${sort}' à ${eleve.nom}`, "professeur");
-    }
-
-    manger() {
-        log(`${this.nom} mange à la table d'honneur.`, "professeur");
-        this._modifierEnergie(+30);
-        log(`Énergie après repas: ${this.energie}`, "professeur");
-    }
+    enseigner(sort, eleve) { if(!(eleve instanceof Eleve)) throw "Un professeur ne peut enseigner qu'à un Eleve."; eleve.apprendre_un_sort(sort); this.nb_eleves_formes += 1; log(`${this.nom} a enseigné '${sort}' à ${eleve.nom}`, "professeur"); }
+    manger() { log(`${this.nom} mange à la table d'honneur.`, "professeur"); this._modifierEnergie(+30); log(`Énergie après repas: ${this.energie}`, "professeur"); }
 }
 
 class Creature extends EtreMagique {
-    constructor(nom, type_creature='Mystique', puissance=150, energie=150, sort_favori='Lumos') {
-        super(nom, energie, sort_favori);
-        this.type_creature = type_creature;
-        this.puissance = puissance;
-    }
-
+    constructor(nom, type_creature='Mystique', puissance=150, energie=150, sort_favori='Lumos') { super(nom, energie, sort_favori); this.type_creature = type_creature; this.puissance = puissance; }
     quelEstTonNom() { return `${this.nom} la créature`; }
-
-    se_presenter() {
-        super.se_presenter();
-        log(`Type: ${this.type_creature}, Puissance: ${this.puissance}`, "creature");
-    }
-
+    se_presenter() { super.se_presenter(); log(`Type: ${this.type_creature}, Puissance: ${this.puissance}`, "creature"); }
     parler(texte) { log(`(${this.nom}) ${texte}`, "creature"); }
-
-    attaquer(cible, dommage=20) {
-        if(!(cible instanceof EtreMagique)) throw "La cible doit être un être magique";
-        log(`${this.nom} attaque ${cible.nom} et inflige ${dommage} dégâts!`, "creature");
-        cible._modifierEnergie(-dommage);
-    }
-
-    proteger(allie, bonus=15) {
-        if(!(allie instanceof EtreMagique)) throw "L'allié doit être un être magique";
-        log(`${this.nom} protège ${allie.nom} et lui donne ${bonus} énergie`, "creature");
-        allie._modifierEnergie(+bonus);
-    }
-
-    manger() {
-        log(`${this.nom} se nourrit d'énergie cosmique.`, "creature");
-        this._modifierEnergie(+40);
-        log(`Énergie après repas: ${this.energie}`, "creature");
-    }
+    attaquer(cible, dommage=20) { if(!(cible instanceof EtreMagique)) throw "La cible doit être un être magique"; log(`${this.nom} attaque ${cible.nom} et inflige ${dommage} dégâts!`, "creature"); cible._modifierEnergie(-dommage); }
+    proteger(allie, bonus=15) { if(!(allie instanceof EtreMagique)) throw "L'allié doit être un être magique"; log(`${this.nom} protège ${allie.nom} et lui donne ${bonus} énergie`, "creature"); allie._modifierEnergie(+bonus); }
+    manger() { log(`${this.nom} se nourrit d'énergie cosmique.`, "creature"); this._modifierEnergie(+40); log(`Énergie après repas: ${this.energie}`, "creature"); }
 }
 
 class Gardien extends Creature {
-    constructor(nom, lieu='la Tour des Anciens', puissance=null, energie=200, sort_favori='Lumos') {
-        if(!puissance) {
-            if(lieu.includes('Tour')) puissance=200;
-            else if(lieu.includes('Temple')) puissance=300;
-            else puissance=150;
-        }
-        super(nom, 'Gardien', puissance, energie, sort_favori);
-        this.lieu = lieu;
-    }
-
-    parler(texte) { super.parler(texte + ' Hummm...'); log('', "gardien"); }
+    constructor(nom, lieu='la Tour des Anciens', puissance=null, energie=200, sort_favori='Lumos') { if(!puissance){if(lieu.includes('Tour')) puissance=200; else if(lieu.includes('Temple')) puissance=300; else puissance=150;} super(nom,'Gardien',puissance,energie,sort_favori); this.lieu=lieu; }
+    parler(texte) { super.parler(texte + ' Hummm...'); log('',"gardien"); }
     se_presenter() { log(`${this.nom} garde ${this.lieu}`, "gardien"); super.se_presenter(); }
-
-    effrayer(intrus) {
-        log(`${this.nom} effraie ${intrus.nom}! Hummm...`, "gardien");
-        intrus._modifierEnergie(-30);
-    }
-
-    manger() {
-        log(`${this.nom} médite pour recharger son énergie. Hummm...`, "gardien");
-        this._modifierEnergie(+50);
-        log(`Énergie après méditation: ${this.energie} Hummm...`, "gardien");
-    }
+    effrayer(intrus) { log(`${this.nom} effraie ${intrus.nom}! Hummm...`, "gardien"); intrus._modifierEnergie(-30); }
+    manger() { log(`${this.nom} médite pour recharger son énergie. Hummm...`, "gardien"); this._modifierEnergie(+50); log(`Énergie après méditation: ${this.energie} Hummm...`, "gardien"); }
 }
 
 class Directeur extends Professeur {
-    constructor(nom, titre='Grand Maître', nb_eleves_formes=0, energie=120, sort_favori='Lumos') {
-        super(nom, nb_eleves_formes, energie, sort_favori);
-        this.titre = titre;
-    }
-
+    constructor(nom, titre='Grand Maître', nb_eleves_formes=0, energie=120, sort_favori='Lumos') { super(nom, nb_eleves_formes, energie, sort_favori); this.titre = titre; }
     quelEstTonNom() { return `Directeur ${this.nom}`; }
-
-    se_presenter() {
-        log(`${this.nom}, titre: ${this.titre}`, "directeur");
-        log(`Je ne supporte pas qu'on m'appelle autrement que '${this.nom}'`, "directeur");
-        log(`Énergie: ${this.energie}`, "directeur");
-    }
-
-    nommer(eleve, nouveau_nom) {
-        if(!(eleve instanceof Eleve)) throw "On ne peut nommer que des élèves.";
-        eleve.nom = nouveau_nom;
-        log(`${this.nom} a nommé l'élève. Nouveau nom: ${eleve.nom}`, "directeur");
-    }
-
-    revoquer(professeur) {
-        if(!(professeur instanceof Professeur)) throw "On ne peut révoquer que des professeurs.";
-        professeur.nom = 'Professeur révoqué';
-        log(`${this.nom} a révoqué un professeur. Nouveau nom: ${professeur.nom}`, "directeur");
-    }
-
-    rassembler(liste) {
-        log(`${this.nom} rassemble tout le monde :`, "directeur");
-        liste.forEach(e => log(` - ${e.nom}`, "directeur"));
-    }
-
-    manger() {
-        log(`${this.nom} mange à la table d'honneur (Directeur)`, "directeur");
-        this._modifierEnergie(+40);
-        log(`Énergie après repas: ${this.energie}`, "directeur");
-    }
+    se_presenter() { log(`${this.nom}, titre: ${this.titre}`, "directeur"); log(`Je ne supporte pas qu'on m'appelle autrement que '${this.nom}'`, "directeur"); log(`Énergie: ${this.energie}`, "directeur"); }
+    nommer(eleve, nouveau_nom) { if(!(eleve instanceof Eleve)) throw "On ne peut nommer que des élèves."; eleve.nom = nouveau_nom; log(`${this.nom} a nommé l'élève. Nouveau nom: ${eleve.nom}`, "directeur"); }
+    revoquer(professeur) { if(!(professeur instanceof Professeur)) throw "On ne peut révoquer que des professeurs."; professeur.nom = 'Professeur révoqué'; log(`${this.nom} a révoqué un professeur. Nouveau nom: ${professeur.nom}`, "directeur"); }
+    rassembler(liste) { log(`${this.nom} rassemble tout le monde :`, "directeur"); liste.forEach(e => log(` - ${e.nom}`, "directeur")); }
+    manger() { log(`${this.nom} mange à la table d'honneur (Directeur)`, "directeur"); this._modifierEnergie(+40); log(`Énergie après repas: ${this.energie}`, "directeur"); }
 }
 
-// --- Scénario Web ---
+// --- Scénario ---
 function scenarioDemo() {
     const eleve = new Eleve('Alina', 2);
     const prof = new Professeur('Balthazar');
-    const creature = new Creature('Nargul', 'Dragon', 180);
-    const gardien = new Gardien('Ombre', 'Temple du Temps');
+    const creature = new Creature('Nargul','Dragon',180);
+    const gardien = new Gardien('Ombre','Temple du Temps');
     const directeur = new Directeur('Merlin');
 
     eleve.se_presenter();
@@ -221,13 +117,13 @@ function scenarioDemo() {
 
     prof.enseigner('Alohomora', eleve);
     eleve.lancerSonSort();
-    creature.attaquer(eleve, 25);
+    creature.attaquer(eleve,25);
     creature.proteger(prof);
     gardien.effrayer(creature);
 
-    directeur.nommer(eleve, 'Alina la Brave');
+    directeur.nommer(eleve,'Alina la Brave');
     directeur.revoquer(prof);
-    directeur.rassembler([eleve, prof, creature, gardien]);
+    directeur.rassembler([eleve,prof,creature,gardien]);
 
     eleve.manger();
     prof.manger();

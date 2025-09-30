@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Magic School Web - Personnages</title>
+<style>
+  body { font-family: monospace; background-color: #111; color: #eee; padding: 20px; }
+  nav { margin-bottom: 20px; }
+  nav a { color: #fff; text-decoration: none; margin-right: 20px; }
+  nav a:hover { text-decoration: underline; }
+  .card { border-radius: 10px; padding: 15px; margin-bottom: 15px; background-color: #222; }
+  .eleve { border-left: 5px solid cyan; }
+  .professeur { border-left: 5px solid gold; }
+  .creature { border-left: 5px solid red; }
+  .gardien { border-left: 5px solid green; }
+  .directeur { border-left: 5px solid violet; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Scénario</a>
+  <a href="personnages.html">Liste des personnages</a>
+</nav>
+
+<h1>Magic School Web - Personnages</h1>
+<div id="cards-container"></div>
+
+<script>
+const characters = [
+    {nom:'Alina', type:'eleve', energie:50, sort:'Lumos', extra:'Niveau 2'},
+    {nom:'Balthazar', type:'professeur', energie:100, sort:'Lumos'},
+    {nom:'Nargul', type:'creature', energie:150, sort:'Lumos', extra:'Dragon, puissance 180'},
+    {nom:'Ombre', type:'gardien', energie:200, sort:'Lumos', extra:'Temple du Temps'},
+    {nom:'Merlin', type:'directeur', energie:120, sort:'Lumos', extra:'Grand Maître'}
+];
+
+const container = document.getElementById('cards-container');
+characters.forEach(c=>{
+    const card = document.createElement('div');
+    card.className = 'card ' + c.type;
+    card.innerHTML = `<h3>${c.nom}</h3>
+                      <p>Sort favori: ${c.sort}</p>
+                      ${c.extra ? `<p>${c.extra}</p>` : ''}
+                      <p>Énergie: ${c.energie}</p>`;
+    container.appendChild(card);
+});
+</script>
+</body>
+</html>
