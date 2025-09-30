@@ -3,58 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Magic School Web - Personnages</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  body { font-family: monospace; background-color: #111; color: #eee; padding: 20px; }
-
-  /* Barre de navigation moderne */
-  nav {
-    width: 65%;
-    background-color: #242839;
-    height: 60px;
-    margin: 30px auto;
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    /* Halo lumineux */
-    box-shadow: 0 0 20px #6DE6F5, 0 0 40px #6DE6F5, 0 0 60px #6DE6F5;
-    transition: box-shadow 0.3s ease;
-  }
-  nav ul { display: flex; list-style: none; padding: 0; margin: 0; }
-  nav li { position: relative; margin: 0 20px; font-family: 'Finger Paint', cursive; }
-  nav li a { text-decoration: none; color: #fff; font-size: 18px; }
-  nav li::after {
-      position: absolute;
-      content: "";
-      width: 100%;
-      bottom: -5px;
-      left: 0;
-      height: 3px;
-      background-color: transparent;
-      transition: background-color 0.3s ease;
-  }
-  nav li:hover::after,
-  nav li.active::after { background-color: #6DE6F5; }
-
-  h1 { text-align: center; margin-top: 10px; }
-
-  /* Cartes des personnages */
-  .card {
-    border-radius: 10px;
-    padding: 15px;
-    margin-bottom: 15px;
-    background-color: #222;
-    width: 60%;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .eleve { border-left: 5px solid cyan; }
-  .professeur { border-left: 5px solid gold; }
-  .creature { border-left: 5px solid red; }
-  .gardien { border-left: 5px solid green; }
-  .directeur { border-left: 5px solid violet; }
-</style>
+<link rel="stylesheet" href="CSS/nav.css">
+<link rel="stylesheet" href="CSS/global.css">
 </head>
 <body>
 
@@ -88,20 +38,8 @@ characters.forEach(c=>{
                       <p>Énergie: ${c.energie}</p>`;
     container.appendChild(card);
 });
-
-// --- Navbar active link ---
-function updateActiveLink() {
-    const currentPage = window.location.pathname.split("/").pop() || "personnages.html";
-    const navLinks = document.querySelectorAll("nav li a");
-    navLinks.forEach(link => {
-        link.parentElement.classList.remove("active");
-        if (link.getAttribute("href") === currentPage) {
-            link.parentElement.classList.add("active");
-        }
-    });
-}
 document.addEventListener("DOMContentLoaded", updateActiveLink);
 </script>
-
+<script src="JS/navbar.js"></script>
 </body>
 </html>

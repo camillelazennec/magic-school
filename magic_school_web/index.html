@@ -3,46 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <title>Magic School Web - Scénario</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  body { font-family: monospace; background-color: #111; color: #eee; padding: 20px; }
-  nav {
-    width: 65%;
-    background-color: #242839;
-    height: 60px;
-    margin: 30px auto;
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+<link rel="stylesheet" href="CSS/global.css">
+<link rel="stylesheet" href="CSS/nav.css">
 
-    /* Halo lumineux */
-    box-shadow: 0 0 20px #6DE6F5, 0 0 40px #6DE6F5, 0 0 60px #6DE6F5;
-    transition: box-shadow 0.3s ease;
-  }
-  h1 { text-align: center; margin-top: 10px; }
-  nav ul { display: flex; list-style: none; padding: 0; margin: 0; }
-  nav li { position: relative; margin: 0 20px; font-family: 'Finger Paint', cursive; }
-  nav li a { text-decoration: none; color: #fff; font-size: 18px; }
-  nav li::after {
-      position: absolute;
-      content: "";
-      width: 100%;
-      bottom: -5px;
-      left: 0;
-      height: 3px;
-      background-color: transparent;
-      transition: background-color 0.3s ease;
-  }
-  nav li:hover::after,
-  nav li.active::after { background-color: #6DE6F5; }
-  #log { white-space: pre-wrap; margin-top: 20px; }
-  .eleve { color: cyan; }
-  .professeur { color: gold; }
-  .creature { color: red; }
-  .gardien { color: green; }
-  .directeur { color: violet; }
-</style>
 </head>
 <body>
 
@@ -169,6 +132,6 @@ function scenarioDemo() {
 
 scenarioDemo();
 </script>
-<script src="navbar.js"></script>
+<script src="JS/navbar.js"></script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+body { font-family: monospace; background-color: #111; color: #eee; padding: 20px; }
+
+h1 { text-align: center; margin-top: 10px; }
+
+#log { white-space: pre-wrap; margin-top: 20px; }
+.eleve { color: cyan; }
+.professeur { color: gold; }
+.creature { color: red; }
+.gardien { color: green; }
+.directeur { color: violet; }
+
+.card {
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #222;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+  }
